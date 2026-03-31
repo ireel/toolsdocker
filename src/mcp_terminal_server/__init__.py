@@ -1,0 +1,2 @@
+"""MCP terminal server package."""
+

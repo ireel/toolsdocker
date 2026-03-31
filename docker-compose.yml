@@ -1,0 +1,17 @@
+services:
+  mcp-terminal:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: 8000
+      MCP_WORKSPACE_ROOT: /workspace
+      MCP_COMMAND_TIMEOUT: 30
+      MCP_MAX_OUTPUT_CHARS: 20000
+      SKILLS_ASSETS_DIR: /opt/skills-assets
+    volumes:
+      - ./workspace:/workspace
+      - ./skills-assets:/opt/skills-assets
+    restart: unless-stopped
+
